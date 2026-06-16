@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ink-50 text-ink-900 font-sans antialiased;
+    overscroll-behavior-y: none;
+  }
+  input, select, textarea, button {
+    font: inherit;
+  }
+  /* iOS Safari: prevent zoom on focus by ensuring 16px minimum */
+  input, select, textarea {
+    font-size: 16px;
+  }
+}
+
+@layer components {
+  .field-label {
+    @apply text-sm font-semibold text-ink-700 mb-2 block;
+  }
+  .field-help {
+    @apply text-xs text-ink-400 mt-1;
+  }
+  .field-error {
+    @apply text-xs text-red-600 mt-1 font-medium;
+  }
+  .touch {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Hide number input spinners — we use steppers instead */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
